@@ -1,0 +1,282 @@
+/* TopBar.css */
+.TopBar {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0),
+    rgba(25, 25, 25, 0.54)
+  );
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  animation: slideDown 0.5s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.TopBar nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  height: 100%;
+}
+
+/* Logo Section */
+.TopBar .Logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: transform 0.3s ease;
+}
+
+.TopBar .Logo:hover {
+  transform: scale(1.05);
+}
+
+.TopBar .IMG-K {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 0, 0, 0.2);
+  transition: all 0.5s ease;
+  animation: rotateIn 1s ease-out;
+}
+
+.TopBar .IMG-K:hover {
+  transform: rotate(15deg);
+  border-color: #ff0000;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+/* Navigation Items */
+.TopBar .Nav-Items {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.TopBar .Nav-Items a {
+  color: #fffbfb;
+  text-decoration: none;
+  font-size: 1rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 8px 15px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 5px;
+}
+
+/* Hover effect for nav items */
+.TopBar .Nav-Items a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff0000, transparent);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.TopBar .Nav-Items a:hover {
+  color: #ff0000;
+  background: rgba(255, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.TopBar .Nav-Items a:hover::before {
+  width: 80%;
+}
+
+.TopBar .Nav-Items a.active {
+  color: #ff0000;
+  font-weight: 600;
+  background: rgba(255, 0, 0, 0.08);
+}
+
+.TopBar .Nav-Items a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 3px;
+  background: #ff0000;
+  border-radius: 2px;
+  animation: linePulse 2s infinite;
+}
+
+/* Icons */
+.TopBar .Logo i {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(250, 248, 248, 0.05);
+  color: #0aef0a;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.TopBar .Logo i:hover {
+  background: #ff0000;
+  border-color: #ff0000;
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+/* Dropdown Menu */
+.TopBar .Dropdown {
+  position: relative;
+}
+
+.TopBar .Dropdown-Menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  padding: 15px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.TopBar .Dropdown:hover .Dropdown-Menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.TopBar .Dropdown-Menu a {
+  color: #333;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.TopBar .Dropdown-Menu a:hover {
+  background: rgba(255, 0, 0, 0.08);
+  color: #ff0000;
+  transform: translateX(5px);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes linePulse {
+  0%,
+  100% {
+    width: 25px;
+    opacity: 1;
+  }
+  50% {
+    width: 35px;
+    opacity: 0.8;
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .TopBar {
+    height: auto;
+    padding: 15px 0;
+  }
+
+  .TopBar nav {
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 20px;
+  }
+
+  .TopBar .Nav-Items {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .TopBar .Logo i {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .TopBar .Nav-Items {
+    gap: 10px;
+  }
+
+  .TopBar .Nav-Items a {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+  }
+
+  .TopBar .IMG-K {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 576px) {
+  .TopBar .Nav-Items {
+    gap: 8px;
+  }
+
+  .TopBar .Nav-Items a {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  .TopBar .Dropdown-Menu {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    min-width: 150px;
+  }
+}

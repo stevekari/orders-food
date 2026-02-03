@@ -1,0 +1,374 @@
+/* Items.css */
+.Items {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  gap: 20px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.Icons-Links {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px;
+  justify-content: center;
+  align-items: center;
+  animation: slideDown 0.5s ease-out 0.2s both;
+}
+
+.Icons-Links a {
+  color: #333;
+  text-decoration: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  min-width: fit-content;
+  flex: 1 0 auto;
+  max-width: 180px;
+  justify-content: center;
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+/* Staggered animation for each link */
+.Icons-Links a:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.Icons-Links a:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.Icons-Links a:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.Icons-Links a:nth-child(4) {
+  animation-delay: 0.25s;
+}
+.Icons-Links a:nth-child(5) {
+  animation-delay: 0.3s;
+}
+.Icons-Links a:nth-child(6) {
+  animation-delay: 0.35s;
+}
+
+.Icons-Links a i {
+  transition: transform 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.Icons-Links a:hover {
+  background: linear-gradient(145deg, #ffefef, #ffe0e0);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.1);
+  border-color: #ff9999;
+}
+
+.Icons-Links a:hover i {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.Icons-Links .F-child {
+  background: linear-gradient(145deg, #ff0000, #cc0000) !important;
+  color: white !important;
+  border-color: #ff0000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25) !important;
+  animation: activePulse 2s infinite;
+}
+
+.Icons-Links .F-child i {
+  animation: iconShake 1s ease-in-out infinite;
+}
+
+/* Active link ripple effect */
+.Icons-Links .F-child::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 10px;
+  animation: ripple 1.5s ease-out infinite;
+}
+
+.Alls {
+  width: 100%;
+  max-width: 180px;
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.Alls a {
+  text-decoration: none;
+  font-size: 1rem;
+  color: white;
+  background: linear-gradient(145deg, #ff0000, #cc0000);
+  padding: 15px 25px;
+  border-radius: 10px;
+  display: inline-block;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 8px rgba(255, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  width: 100%;
+}
+
+.Alls a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.Alls a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+  background: linear-gradient(145deg, #ff3333, #dd0000);
+}
+
+.Alls a:hover::before {
+  left: 100%;
+}
+
+.Alls a:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes activePulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(255, 0, 0, 0.35);
+  }
+}
+
+@keyframes iconShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .Items {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .Icons-Links {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .Icons-Links a {
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    max-width: 160px;
+  }
+}
+
+@media (max-width: 992px) {
+  .Icons-Links a {
+    flex: 1 0 calc(33.333% - 24px);
+    max-width: 140px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+
+  .Icons-Links {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Items {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .Icons-Links {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .Icons-Links a {
+    flex: 1 0 calc(50% - 20px);
+    max-width: 120px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    min-height: 45px;
+  }
+
+  .Icons-Links a i {
+    font-size: 0.95rem;
+  }
+
+  .Alls {
+    max-width: 150px;
+  }
+
+  .Alls a {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .Icons-Links {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .Icons-Links a {
+    flex: 1 0 calc(50% - 16px);
+    max-width: 110px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    min-height: 40px;
+    gap: 6px;
+  }
+
+  .Icons-Links a i {
+    font-size: 0.85rem;
+  }
+
+  .Items {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .Alls {
+    max-width: 130px;
+  }
+
+  .Alls a {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .Icons-Links {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .Icons-Links a {
+    flex: 1 0 100%;
+    max-width: none;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .Alls {
+    max-width: 100%;
+  }
+
+  .Alls a {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1600px) {
+  .Items {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px;
+  }
+
+  .Icons-Links a {
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    max-width: 200px;
+  }
+
+  .Alls a {
+    padding: 18px 30px;
+    font-size: 1.1rem;
+  }
+}

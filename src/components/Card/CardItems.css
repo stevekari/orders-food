@@ -1,0 +1,353 @@
+/* CardItems.css - Modern Dark Theme */
+
+.CardItems {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #000;
+}
+
+.CardItems-Wrapper {
+  background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.CardItems-Wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(145deg, #333, transparent);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.CardItems-Wrapper:hover::before {
+  opacity: 1;
+}
+
+.CardItems-Wrapper:hover {
+  transform: translateY(-10px);
+  border-color: #404040;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.A_link {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.CardItems-Link {
+  position: relative;
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.Percent {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: linear-gradient(135deg, #ff3b3b, #d63031);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  z-index: 2;
+  box-shadow: 0 4px 15px rgba(255, 59, 59, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.Item-Img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1.25rem;
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+  filter: brightness(0.9);
+}
+
+.CardItems-Wrapper:hover .Item-Img {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.stars span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: rgba(255, 215, 0, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+
+.stars i {
+  font-size: 1rem;
+}
+
+.Name-item {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.CardItems-Wrapper:hover .Name-item {
+  color: #ffd700;
+}
+
+.Desc {
+  font-size: 0.95rem;
+  color: #aaa;
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.Add-BTN {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-top: 1px solid #2a2a2a;
+  background: rgba(20, 20, 20, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.Price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.Btn-Items {
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+}
+
+.Btn-Items::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.Btn-Items:hover::before {
+  left: 100%;
+}
+
+.Btn-Items:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, #ffed4e, #ffd700);
+}
+
+.Btn-Items:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .CardItems {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .Item-Img {
+    height: 220px;
+  }
+
+  .Name-item {
+    font-size: 1.25rem;
+  }
+
+  .Price {
+    font-size: 1.5rem;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .CardItems {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  .CardItems-Link {
+    padding: 1.25rem;
+  }
+
+  .Item-Img {
+    height: 200px;
+  }
+
+  .Name-item {
+    font-size: 1.15rem;
+  }
+
+  .Desc {
+    font-size: 0.9rem;
+  }
+
+  .Add-BTN {
+    padding: 1.25rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .Price {
+    font-size: 1.6rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .Btn-Items {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .Percent {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .CardItems {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .Item-Img {
+    height: 260px;
+  }
+
+  .CardItems-Link {
+    padding: 1rem;
+  }
+
+  .Name-item {
+    font-size: 1.2rem;
+  }
+
+  .stars span {
+    font-size: 0.9rem;
+  }
+
+  .Add-BTN {
+    padding: 1rem;
+  }
+
+  .Price {
+    font-size: 1.5rem;
+  }
+}
+
+/* Large Desktop Styles */
+@media (min-width: 1400px) {
+  .CardItems {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2.5rem;
+    padding: 3rem;
+  }
+
+  .Item-Img {
+    height: 260px;
+  }
+
+  .Name-item {
+    font-size: 1.5rem;
+  }
+
+  .Price {
+    font-size: 2rem;
+  }
+}
+
+/* Extra Large Screens */
+@media (min-width: 1920px) {
+  .CardItems {
+    max-width: 1800px;
+  }
+}
+
+/* Reduced Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

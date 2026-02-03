@@ -1,0 +1,41 @@
+.Privacy {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+  background: #000;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  color: #fff;
+}
+
+.Privacy-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.Privacy-box {
+  background: #111;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+}
+
+.Privacy-box h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: #ff3b3b;
+}
+
+.Privacy-box p {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .Privacy-box {
+    padding: 20px;
+  }
+}

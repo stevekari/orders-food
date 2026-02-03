@@ -1,0 +1,361 @@
+.Footer {
+  width: 100%;
+  min-height: 400px;
+  background: linear-gradient(135deg, #000, #1a1a1a);
+  color: #fff;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.Footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 80%,
+    rgba(255, 0, 0, 0.1) 0%,
+    transparent 50%
+  );
+  animation: gradientMove 15s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+.Footer > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Sections */
+.Footer-Section {
+  padding: 20px;
+  animation: slideUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.Footer-Section:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.Footer-Section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.Footer-Section:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Contact */
+.F-Contact h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  background: linear-gradient(45deg, #fff, #ffcccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.F-Contact h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f00, transparent);
+  border-radius: 2px;
+  animation: lineExtend 1s ease-out 0.5s forwards;
+}
+
+/* Contact Items */
+.Locat,
+.Tel,
+.Email {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  padding: 12px;
+  margin: 8px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.Locat::before,
+.Tel::before,
+.Email::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 0, 0, 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.Locat:hover::before,
+.Tel:hover::before,
+.Email:hover::before {
+  left: 100%;
+}
+.Locat:hover,
+.Tel:hover,
+.Email:hover {
+  background: rgba(255, 0, 0, 0.1);
+  transform: translateX(10px);
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+}
+
+.Locat i,
+.Tel i,
+.Email i {
+  font-size: 1.3rem;
+  color: #f00;
+  min-width: 30px;
+  transition: transform 0.3s ease;
+}
+
+.Locat:hover i,
+.Tel:hover i,
+.Email:hover i {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* Image */
+.Imgs {
+  width: 100%;
+  max-width: 350px;
+  height: 250px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.Imgs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  opacity: 0.9;
+  transform: rotateY(20deg);
+  transition: all 0.6s ease;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  animation: float 6s ease-in-out infinite;
+}
+
+.Imgs:hover img {
+  transform: rotateY(0) scale(1.05);
+  opacity: 1;
+  box-shadow: 0 25px 50px rgba(255, 0, 0, 0.3);
+}
+
+/* Quick Links */
+.Quick-Links h3 {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  background: linear-gradient(45deg, #fff, #ffcccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.Quick-Links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.Quick-Links li {
+  margin-bottom: 15px;
+}
+
+.Quick-Links a {
+  color: #ccc;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.Quick-Links a:hover {
+  color: #fff;
+  background: rgba(255, 0, 0, 0.1);
+  padding-left: 25px;
+}
+
+/* Social */
+.Social-Media {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.Social-Icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.Social-Icons a {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+}
+
+.Social-Icons a:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+}
+
+/* Copyright */
+.Copyright {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #aaa;
+  animation: fadeIn 1s ease-out 0.8s both;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes gradientMove {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  50% {
+    transform: translate(10%, 10%) scale(1.2);
+  }
+  100% {
+    transform: translate(-10%, -10%) scale(0.8);
+  }
+}
+@keyframes lineExtend {
+  from {
+    width: 0;
+  }
+  to {
+    width: 60px;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(20deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateY(20deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .Footer {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .Footer-Section {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .F-Contact h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .Locat,
+  .Tel,
+  .Email {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .Imgs img {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .Footer {
+    padding: 25px 15px;
+    gap: 25px;
+  }
+  .Imgs {
+    max-width: 350px;
+    height: 200px;
+  }
+  .Social-Icons a {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .Footer {
+    padding: 20px 10px;
+    gap: 20px;
+  }
+  .Imgs {
+    max-width: 280px;
+    height: 180px;
+  }
+  .Social-Icons {
+    gap: 15px;
+  }
+  .Social-Icons a {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .Footer {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 50px 40px;
+  }
+  .Imgs {
+    max-width: 400px;
+    height: 280px;
+  }
+}

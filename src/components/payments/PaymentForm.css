@@ -1,0 +1,113 @@
+.payment-form {
+  background: #111;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+  max-width: 450px;
+  margin: 30px auto;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+
+/* TITLE */
+.payment-form h3 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ff3b3b;
+  color: #fff;
+}
+
+/* LABELS */
+.payment-form label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+/* INPUTS */
+.payment-form input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #181818;
+  color: #fff;
+  font-size: 1rem;
+  transition: border 0.3s ease;
+}
+
+.payment-form input:focus {
+  border-color: #ff3b3b;
+  outline: none;
+}
+
+.payment-form input::placeholder {
+  color: #777;
+}
+
+/* GRID */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* BUTTON */
+.pay-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #ff3b3b;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.pay-btn:hover {
+  background: #cc0000;
+  transform: scale(1.03);
+}
+
+/* PROCESSING SCREEN */
+.processing {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.processing p {
+  margin-top: 15px;
+  color: #ccc;
+  font-size: 1.1rem;
+}
+
+/* SPINNER */
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 4px solid #333;
+  border-top-color: #ff3b3b;
+  border-radius: 50%;
+  margin: auto;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

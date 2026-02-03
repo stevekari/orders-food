@@ -1,0 +1,156 @@
+/* ====== PAGE WRAPPER ====== */
+.Shop {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+  font-family: "Inter", sans-serif;
+  background: #000; /* same as CardItems */
+  min-height: 100vh;
+}
+
+.Shop-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #fff; /* white title */
+}
+
+/* ====== FILTERS ====== */
+.Shop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+
+.Shop-filters input,
+.Shop-filters select {
+  padding: 10px 14px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  background: #111;
+  color: #fff;
+  transition:
+    border 0.3s ease,
+    background 0.3s ease;
+}
+
+.Shop-filters input:focus,
+.Shop-filters select:focus {
+  border-color: #ff3b3b;
+  background: #181818;
+}
+
+/* ====== GRID ====== */
+.Shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.No-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #bbb;
+}
+
+/* ====== CARD ====== */
+.Shop-card {
+  background: #111; /* dark card */
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.Shop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
+}
+
+.Shop-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 1px solid #222;
+}
+
+/* ====== CARD CONTENT ====== */
+.Shop-info {
+  padding: 18px;
+}
+
+.Shop-info h4 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.Shop-desc {
+  font-size: 0.95rem;
+  color: #bbb;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.Shop-rating {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffcc00;
+  margin-bottom: 15px;
+}
+
+/* ====== BOTTOM ROW ====== */
+.Shop-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.Shop-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ====== BUTTON ====== */
+.Shop-btn {
+  background: #ff3b3b;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.Shop-btn:hover {
+  background: #cc0000;
+  transform: scale(1.05);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 500px) {
+  .Shop-title {
+    font-size: 1.9rem;
+  }
+
+  .Shop-img {
+    height: 150px;
+  }
+
+  .Shop-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

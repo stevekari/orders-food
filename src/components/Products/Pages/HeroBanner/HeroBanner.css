@@ -1,0 +1,50 @@
+.Hero {
+  background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836")
+    center/cover no-repeat;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.Hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.Hero-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.Hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.Hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.Hero-btn {
+  background: #ff3b3b;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.Hero-btn:hover {
+  background: #cc0000;
+  transform: scale(1.05);
+}
